@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import tempfile
@@ -54,7 +55,12 @@ class FixtureChainIntegrityTest(unittest.TestCase):
                     with redirect_stdout(io.StringIO()):
                         run_year(root, str(year), workspace_root=paths.year_root)
 
-                    final_output = json.loads((paths.analysis_root / "final-legal-output.json").read_text())
+                    output_bytes = (paths.analysis_root / "final-legal-output.json").read_bytes()
+                    if demo_name == "demo-2025":
+                        # Replayed at the revision locked in .audit/frozen-2025.json.
+                        lock = json.loads((PROJECT_ROOT / ".audit/frozen-2025.json").read_text(encoding="utf-8"))
+                        self.assertEqual(hashlib.sha256(output_bytes).hexdigest(), lock["demo_sha256"])
+                    final_output = json.loads(output_bytes)
                     graph = json.loads((paths.analysis_root / "legal-execution-graph.json").read_text())
                     mermaid_exists = (paths.analysis_root / "legal-execution-graph.mmd").exists()
 

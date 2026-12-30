@@ -1,0 +1,8 @@
+section,key,value,source,note
+usa,ordinary_dividends_usd,820.00,synthetic_demo,Synthetic U.S.-broker ordinary dividends.
+usa,qualified_dividends_usd,610.00,synthetic_demo,Synthetic U.S.-broker qualified dividends.
+usa,capital_gain_distributions_usd,0.00,synthetic_demo,No mutual-fund capital gain distributions in the demo.
+usa,nondividend_distributions_usd,0.00,synthetic_demo,No nondividend distributions in the demo.
+usa,foreign_tax_paid_usd,120.00,synthetic_demo,Synthetic foreign tax paid on broker dividends.
+usa,interest_income_usd,25.00,synthetic_demo,Synthetic taxable interest income.
+usa,substitute_payments_usd,0.00,synthetic_demo,No substitute payments in the demo.

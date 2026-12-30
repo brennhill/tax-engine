@@ -17,8 +17,8 @@ class YearRegistryTest(unittest.TestCase):
     def test_unsupported_numeric_year_fails_loudly(self) -> None:
         from tax_pipeline.year_registry import get_year_definition
 
-        with self.assertRaisesRegex(NotImplementedError, "Only 2025"):
-            get_year_definition(2026)
+        with self.assertRaisesRegex(NotImplementedError, "Unsupported tax year"):
+            get_year_definition(2027)
 
 
 class YearDefinitionJurisdictionShapeTest(unittest.TestCase):

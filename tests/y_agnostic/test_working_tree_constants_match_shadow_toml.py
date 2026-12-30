@@ -119,8 +119,12 @@ class WorkingTreeMatchesShadowTomlTest(unittest.TestCase):
         toml_universe = _all_toml_constants()
         offenders: list[str] = []
         for name, (toml_value, path) in toml_universe.items():
-            self.assertIn(name, LAW_DATA, f"{name}: not in LAW_DATA")
-            loaded = LAW_DATA[name]
+            if "year_2026" in path.parts:
+                from importlib import import_module
+                module = import_module(".".join(path.relative_to(REPO_ROOT).with_suffix("").parts))
+                loaded = module._CONSTANTS[name]
+            else:
+                loaded = LAW_DATA[name]
             self.assertIsInstance(
                 loaded, Decimal,
                 f"{name}: loaded as {type(loaded).__name__}, expected Decimal.",

@@ -870,6 +870,10 @@ def scaffold_year(
         if answer not in {"y", "yes"}:
             raise SystemExit(1)
 
+    if paths.profile_path.exists():
+        existing = json.loads(paths.profile_path.read_text(encoding="utf-8"))
+        if existing.get("tax_year") not in (None, paths.year):
+            raise ValueError("Conflicting profile tax year")
     ensure_year_scaffold(paths)
     write_manifest(paths.raw_root, paths.manifest_path, year=paths.year)
     workspace_suffix = ""
@@ -878,8 +882,16 @@ def scaffold_year(
         workspace_suffix = f" --workspace {paths.workspace_root}"
     print(f"Workspace scaffolded at {paths.workspace_root}")
     print("Next steps:")
-    print("1. Edit config/people.csv, config/payments.csv, and config/elections.csv")
-    print("2. Drop raw documents into raw/")
+    if paths.year == 2026:
+        from tax_pipeline.y2026.workpaper import FILENAME, template
+        paths.config_root.mkdir(exist_ok=True, parents=True)
+        (paths.config_root / "attachments").mkdir(exist_ok=True)
+        _write_json_if_missing(paths.config_root / FILENAME, template())
+        print(f"1. Review docs/2026.md and edit config/{FILENAME}")
+        print("2. Place documents in raw/ and link source facts from the JSON. Put certificates in config/attachments/.")
+    else:
+        print("1. Edit config/people.csv, config/payments.csv, and config/elections.csv")
+        print("2. Drop raw documents into raw/")
     print(f"3. Run: python3 -m tax_pipeline.validate_workspace {year}{workspace_suffix}")
     print(f"4. Run: python3 -m tax_pipeline.run_year {year}{workspace_suffix}")
     return paths

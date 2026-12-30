@@ -1,0 +1,12 @@
+section,key,value,source,note
+usa,schwab_short_box_a_gain_usd,350.00,synthetic_demo,Synthetic short-term covered stock sale gain.
+usa,schwab_short_box_b_gain_usd,0.00,synthetic_demo,No short-term noncovered stock sale gain in the demo.
+usa,schwab_long_box_d_gain_usd,700.00,synthetic_demo,Synthetic long-term covered stock sale gain.
+usa,schwab_section_1256_total_usd,0.00,synthetic_demo,No section 1256 contracts in the demo.
+usa,jpm_short_type_a_gain_usd,0.00,synthetic_demo,No JPM short-term type A gain in the demo.
+usa,coinbase_short_with_basis_proceeds_usd,0.00,synthetic_demo,No Coinbase short-term with-basis proceeds in the demo.
+usa,coinbase_short_with_basis_basis_usd,0.00,synthetic_demo,No Coinbase short-term with-basis basis in the demo.
+usa,coinbase_short_unknown_proceeds_usd,0.00,synthetic_demo,No Coinbase short-term unknown-basis proceeds in the demo.
+usa,coinbase_short_unknown_basis_reconstructed_usd,0.00,synthetic_demo,No Coinbase short-term unknown-basis basis in the demo.
+usa,coinbase_long_with_basis_proceeds_usd,0.00,synthetic_demo,No Coinbase long-term with-basis proceeds in the demo.
+usa,coinbase_long_with_basis_basis_usd,0.00,synthetic_demo,No Coinbase long-term with-basis basis in the demo.

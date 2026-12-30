@@ -1,0 +1,7 @@
+section,key,value,source,note
+usa,joint_wage_side_tax_eur,24500.00,synthetic_demo,Synthetic Germany wage-side tax used as the foreign-tax base for the U.S. general basket.
+usa,foreign_source_passive_dividends_usd,503.97,synthetic_demo,Synthetic documented foreign-source passive dividends; ordinary dividends less the 316.03 USD Germany-matched U.S.-source dividend stack.
+usa,foreign_source_qualified_dividends_usd,293.97,synthetic_demo,Synthetic documented foreign-source qualified dividends; qualified dividends less the 316.03 USD Germany-matched U.S.-source dividend stack.
+usa,foreign_source_net_capital_gain_usd,0.00,synthetic_demo,No documented foreign-source net capital gain in the demo.
+usa,known_positive_short_capital_gain_usd,350.00,synthetic_demo,Synthetic documented positive short-term gains.
+usa,known_positive_long_capital_gain_usd,700.00,synthetic_demo,Synthetic documented positive long-term gains.

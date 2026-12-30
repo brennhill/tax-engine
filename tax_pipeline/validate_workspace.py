@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from tax_pipeline.analysis_inputs import missing_config_inputs, missing_structured_inputs
+from tax_pipeline.y2026 import FILENAME as WORKPAPER_2026
 from tax_pipeline.year_runtime import resolve_workspace_root, resolve_year_paths
 
 
@@ -199,6 +200,22 @@ def build_validation_report(paths) -> ValidationReport:
         )
         return report
     report.add_section("Workspace", workspace_lines)
+
+    if paths.year == 2026 and (paths.config_root / WORKPAPER_2026).exists():
+        from tax_pipeline.y2026.workpaper import build
+        try:
+            result = build(paths)
+            if result["outputs"]["de_settlement_status"].startswith("not_applicable"):
+                report.errors.append("Confirm German fractional-cent tax with assessment_reference and assessed_capital_eur")
+        except (ValueError, OSError) as exc:
+            report.errors.append(str(exc))
+        report.add_section("2026 filing inputs", report.errors or ["Validated couple inputs and signed law"])
+        report.add_section("Ready", ["READY" if report.ready else "NOT READY"])
+        return report
+
+    if paths.year == 2026:
+        report.errors.append("missing_2026_workpaper")
+        report.add_section("2026 filing inputs", [f"Run tax-pipeline-scaffold 2026 to create config/{WORKPAPER_2026}"])
 
     config_lines: list[str] = []
     missing_config = missing_config_inputs(paths)
@@ -446,10 +463,23 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("year")
     parser.add_argument("--workspace")
+    parser.add_argument("--verify-workpaper", "--verify-filing", action="store_true",
+                        help="Recompute a 2026 filing package and compare with the saved workpaper without writing")
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
 
     project_root = Path(__file__).resolve().parent.parent
     workspace_root = Path(args.workspace) if args.workspace else resolve_workspace_root(project_root, args.year)
+    if args.verify_workpaper:
+        if args.year != "2026":
+            parser.error("--verify-workpaper requires 2026")
+        from tax_pipeline.y2026.workpaper import verify
+        try:
+            verify(resolve_year_paths(project_root, args.year, workspace_root=workspace_root))
+        except (ValueError, OSError) as exc:
+            print(f"Verification failed: {exc}", file=sys.stderr)
+            return 1
+        print("Saved workpaper matches the recomputed filing package and audit graph.")
+        return 0
     report = validate_workspace(project_root, args.year, workspace_root=workspace_root)
     print(render_validation_report(report), end="")
     return 0 if report.ready else 1

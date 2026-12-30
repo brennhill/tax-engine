@@ -8,9 +8,12 @@ It is intentionally narrower than "all Germany and U.S. tax returns." The goal i
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| `2025` legal engine | Supported | This is the only tax year with implemented law modules, law-spec coverage, forms, and legal-audit surfaces. |
+| `2025` legal engine | Supported | Legacy filing workflow and frozen demo replay. |
 | `demo-2025` synthetic workspace | Supported | Built-in public example workspace. Run with `python3 -m tax_pipeline.run_year demo-2025`. |
-| Numeric workspaces for years other than `2025` | Scaffold only | `scaffold_year` can create `~/taxes/<year>/`, but the actual tax engine is still `2025`-specific. Treat non-2025 years as unsupported until a matching year module exists. |
+| `2026` | Household CLI | [Filing workflow](2026.md) for German joint and U.S. citizen MFS with NRA spouse. Source extraction, calculations, entry sheets, supporting schedules and audit replay. |
+| Other numeric years | Scaffold only | Calculation unavailable. |
+
+The remaining tables describe the 2025 filing engine.
 
 ## Jurisdiction Scope
 
@@ -67,7 +70,7 @@ It is intentionally narrower than "all Germany and U.S. tax returns." The goal i
 
 ## Current Explicit Product Limits
 
-- The legal engine is still `2025`-specific even though the workspace scaffold accepts other numeric years.
+- The 2026 CLI supports the specific household described above. Other filing postures remain limited to the applicable 2025 workflow.
 - Germany `married_separate` is intentionally blocked once the pipeline would otherwise produce misleading combined capital/forms/output surfaces.
 - U.S. posture support is still intentionally narrower than the full IRS filing-status matrix even though `married_joint` is now supported.
 - Several tax outcomes still depend on explicit filing positions documented in the law-spec layer rather than purely automatic fact extraction.

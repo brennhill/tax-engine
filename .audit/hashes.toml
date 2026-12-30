@@ -5,6 +5,16 @@
 # Re-sign after intentional updates with:
 #   python -m law.audit sign <path>
 
+["law/couple_2026.py"]
+hash = "sha256:b4da6b99b4900ed713655a34319299d084cbb47d4c2241dbde65bb2ec02300cd"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/filing_2026.py"]
+hash = "sha256:7b6f1e7d22961256dcb416158189f5bb512300387983ba0b5e317bf4a7e15433"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
 ["law/germany/year_2025/bkgg/p6.py"]
 hash = "sha256:8c92802d17a79a895f31323f0ba3943e6bc9defd4da2ddc6eaa6782a143f3924"
 audited_by = "brenn@dontbugme.com"
@@ -225,6 +235,21 @@ hash = "sha256:3b45d255d7f4b6d3d4d0c4ee60fd66eeeecce5d613b7156849a984b27f579e3f"
 audited_by = "brenn@dontbugme.com"
 audited_on = "2026-05-09"
 
+["law/germany/year_2026/joint.py"]
+hash = "sha256:97e3c85fd43192c302cd6814a5243132dbc4b0f0ee1c1292893c0244fa436835"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/joint.toml"]
+hash = "sha256:f4e8e0f10f6b7d2a51601f62ee367e14e72548853384c875802ea4249bc00c1b"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-29"
+
+["law/treaty/couple_2026.py"]
+hash = "sha256:939384f3820d3b95a3f9563beefbc2937de7ba1148afc8735573f1bb5208f79e"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
 ["law/treaty/dba_usa/art10.py"]
 hash = "sha256:ea4504565191ee83e02b3504f33b84e32f5dbdc393fb375275ba26b7e286f6ad"
 audited_by = "brenn@dontbugme.com"
@@ -434,6 +459,26 @@ audited_on = "2026-05-09"
 hash = "sha256:0592ab327931d632face75a90b691fd04e418038c2d29dcd5cbac253233fec38"
 audited_by = "brenn@dontbugme.com"
 audited_on = "2026-05-09"
+
+["law/usa/year_2026/separate.py"]
+hash = "sha256:78b87b5d4140aa7ac539eb5947bc069684214208b23ff715b1d64293f4c4ee41"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/separate.toml"]
+hash = "sha256:64f19d675241139711229c836dbd97c6c8dd7cdcdbc8324bbcc0262e65ffdeb0"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/year_2026/portfolio.py"]
+hash = "sha256:ce23f6f77bc8666d85ada06261a0b68b72074146d816d8eb0968c2a7fbcbe985"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/year_2026/portfolio.toml"]
+hash = "sha256:326bd640caef3d668e1bad5df71711173603121851ecce4bbf792387fc07825b"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
 
 ["tax_pipeline/law_spec/germany/2025/altersentlastungsbetrag.md"]
 hash = "sha256:4bc891c12f1bf3526a51b579b71f7dab8afe7651ca7d640d5899d940a75b09d9"

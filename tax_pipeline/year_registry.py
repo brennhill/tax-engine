@@ -148,7 +148,19 @@ YEAR_2025 = YearDefinition(
 )
 
 
+YEAR_2026 = YearDefinition(
+    year=2026, derivation_modules=(),
+    jurisdiction_modules={"DE": ("law.germany.year_2026.joint",),
+                          "US": ("law.usa.year_2026.separate",)},
+    jurisdiction_optional_modules={}, report_modules=("tax_pipeline.y2026.workpaper",),
+    forms_supported=True, legal_audit_supported=True,
+    supported_postures={"germany": ("married_joint",), "usa": ("mfs_nra_spouse",)},
+)
+
+
 def get_year_definition(year: int) -> YearDefinition:
     if year == 2025:
         return YEAR_2025
-    raise NotImplementedError("Only 2025 has an implemented tax engine at the moment.")
+    if year == 2026:
+        return YEAR_2026
+    raise NotImplementedError(f"Unsupported tax year {year}")

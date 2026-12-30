@@ -106,6 +106,9 @@ def _editable_files() -> dict[str, bytes]:
 
 def _wheel_files() -> dict[str, bytes]:
     files = _build_common_dist_info()
+    for path in _iter_files(PROJECT_ROOT / "law"):
+        files[path.relative_to(PROJECT_ROOT).as_posix()] = path.read_bytes()
+    files[".audit/hashes.toml"] = (PROJECT_ROOT / ".audit/hashes.toml").read_bytes()
     for path in _iter_files(PROJECT_ROOT / "tax_pipeline"):
         files[path.relative_to(PROJECT_ROOT).as_posix()] = path.read_bytes()
     for path in _iter_files(PROJECT_ROOT / "years" / "demo-2025"):

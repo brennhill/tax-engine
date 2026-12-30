@@ -1,0 +1,39 @@
+[PRIVATE_THRESHOLD]
+value = "1000"
+authority = "EStG §23(3)"
+citation_url = "https://www.gesetze-im-internet.de/estg/__23.html"
+
+[ADVANCE_FACTOR]
+value = "0.70"
+authority = "InvStG §18(1)"
+citation_url = "https://www.gesetze-im-internet.de/invstg_2018/__18.html"
+
+[PRIOR_BASISZINS]
+value = "0.0253"
+authority = "BMF 10 January 2025, received 2 January 2026 under InvStG §18(3)"
+citation_url = "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Investmentsteuer/2025-01-10-basiszins-vorabpauschale-zum-2-1-2025.pdf?__blob=publicationFile"
+
+[EQUITY_EXEMPT]
+value = "0.30"
+authority = "InvStG §20(1),(2)"
+citation_url = "https://www.gesetze-im-internet.de/invstg_2018/__20.html"
+
+[CONTRACT_SHORT]
+value = "0.40"
+authority = "IRC §1256(a)(3), Form 6781"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f6781.pdf"
+
+[LOSS_LIMIT]
+value = "1500"
+authority = "IRC §1211(b), Schedule D line 21 MFS"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f1040sd.pdf"
+
+[PROPERTY_EXEMPT]
+value = "0.60"
+authority = "InvStG §20(3)"
+citation_url = "https://www.gesetze-im-internet.de/invstg_2018/__20.html"
+
+[FOREIGN_PROPERTY_EXEMPT]
+value = "0.80"
+authority = "InvStG §20(3)"
+citation_url = "https://www.gesetze-im-internet.de/invstg_2018/__20.html"

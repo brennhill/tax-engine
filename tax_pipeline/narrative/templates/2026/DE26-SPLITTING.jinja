@@ -1,0 +1,10 @@
+## Splitting tariff ({{ rule.title }})
+
+{% for ref in rule.legal_refs %}[{{ ref }}]({{ rule.authority_urls[loop.index0] }}){{ ", " if not loop.last else "" }}{% endfor %}
+
+{% for item in rule.inputs %}- {{ item.key }} = {{ item.value }}
+{% endfor %}
+{{ rule.math_steps[0].formula }} {{ rule.math_steps[0].rounding_note }}
+
+{% for item in rule.outputs %}- {{ item.key }} = {{ item.value }}
+{% endfor %}

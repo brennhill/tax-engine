@@ -45,3 +45,14 @@ __pycache__/
 # Per-jurisdiction derived-facts subdirectories scaffolded on first run.
 /years/*/normalized/derived-facts/usa/
 .worktrees/
+# The frozen public fixture requires these four synthetic inputs.
+!/years/demo-2025/normalized/derived-facts/usa/
+/years/demo-2025/normalized/derived-facts/usa/*
+!/years/demo-2025/normalized/derived-facts/usa/income-summary.csv
+!/years/demo-2025/normalized/derived-facts/usa/foreign-wage-support.csv
+!/years/demo-2025/normalized/derived-facts/usa/capital-summary.csv
+!/years/demo-2025/normalized/derived-facts/usa/ftc-support.csv
+
+# Local verification reports may contain private workspace details.
+/.factory/logs/verification/
+/.factory/reports/verification-index.jsonl

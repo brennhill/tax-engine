@@ -10,7 +10,9 @@
 >
 > See [LICENSE.md](LICENSE.md) (AGPL-3.0-or-later) for the full warranty disclaimer and liability terms.
 
-A 2025-vintage Germany / U.S. cross-border personal income tax engine. The pipeline ingests source documents and structured config from a per-year private workspace, runs a graph of cited statutory rules, and writes a fully traced legal output package, narrative reports, filing packages, and per-jurisdiction audit packets.
+**[TY 2026 couple filing workflow and 2025 replay](docs/2026.md)** supports German joint assessment and U.S. married filing separately for a citizen with a nonresident alien spouse. The CLI extracts linked source facts, calculates both balances and generates entry sheets, supporting schedules and a replayable legal audit. Review the linked scope before use.
+
+**TY 2025** remains the full document, reporting and filing pipeline. Its statutory files and synthetic output are pinned in `.audit/frozen-2025.json`. The wizard and full-pipeline instructions below apply to 2025.
 
 This public repo is the engine and documentation only. It does not ship with any real taxpayer data.
 
@@ -58,12 +60,12 @@ For a CLI-only demo run:
 uv run tax-pipeline-run demo-2025
 ```
 
-For a real local year:
+For a 2025 filing workspace:
 
 ```bash
-uv run tax-pipeline-scaffold 2026
-uv run tax-pipeline-validate 2026
-uv run tax-pipeline-run 2026
+uv run tax-pipeline-scaffold 2025
+uv run tax-pipeline-validate 2025
+uv run tax-pipeline-run 2025
 ```
 
 Real numeric years default to private local workspaces under `~/taxes/<year>/`, not this repository.
@@ -154,17 +156,17 @@ The wizard is the preferred end-user flow. It lets you:
 ### Create A Real Workspace
 
 ```bash
-tax-pipeline-scaffold 2026
-tax-pipeline-validate 2026
-tax-pipeline-run 2026
+tax-pipeline-scaffold 2025
+tax-pipeline-validate 2025
+tax-pipeline-run 2025
 ```
 
 or:
 
 ```bash
-python3 -m tax_pipeline.scaffold_year 2026
-python3 -m tax_pipeline.validate_workspace 2026
-python3 -m tax_pipeline.run_year 2026
+python3 -m tax_pipeline.scaffold_year 2025
+python3 -m tax_pipeline.validate_workspace 2025
+python3 -m tax_pipeline.run_year 2025
 ```
 
 By default, real numeric years live outside the repo under:
@@ -176,23 +178,23 @@ By default, real numeric years live outside the repo under:
 For example:
 
 ```text
-~/taxes/2026/
+~/taxes/2025/
 ```
 
 You can override that with:
 
 ```bash
-tax-pipeline-scaffold 2026 --workspace /custom/path
-tax-pipeline-validate 2026 --workspace /custom/path
-tax-pipeline-run 2026 --workspace /custom/path
+tax-pipeline-scaffold 2025 --workspace /custom/path
+tax-pipeline-validate 2025 --workspace /custom/path
+tax-pipeline-run 2025 --workspace /custom/path
 ```
 
 or:
 
 ```bash
-python3 -m tax_pipeline.scaffold_year 2026 --workspace /custom/path
-python3 -m tax_pipeline.validate_workspace 2026 --workspace /custom/path
-python3 -m tax_pipeline.run_year 2026 --workspace /custom/path
+python3 -m tax_pipeline.scaffold_year 2025 --workspace /custom/path
+python3 -m tax_pipeline.validate_workspace 2025 --workspace /custom/path
+python3 -m tax_pipeline.run_year 2025 --workspace /custom/path
 ```
 
 ## Layout
@@ -350,7 +352,7 @@ Use the synthetic `years/demo-2025/` tree as a runnable public example workspace
 
 This repo is intentionally narrower than "all Germany and U.S. tax filing."
 
-- The implemented legal engine is currently `2025`-specific.
+- These instructions cover `2025`. For 2026 see [the separate CLI workflow](docs/2026.md).
 - `demo-2025` is the supported built-in public example workspace.
 - Germany `single` and `married_joint` are supported end-to-end.
 - Germany `married_separate` is intentionally blocked once the pipeline would otherwise generate misleading combined capital/forms/output surfaces.
@@ -375,8 +377,8 @@ The plan to extend the engine to self-employed / freelance taxpayers is document
 
 ```bash
 python3 -m tax_pipeline.run_year demo-2025
-python3 -m tax_pipeline.validate_workspace 2026
-python3 -m tax_pipeline.run_year 2026
+python3 -m tax_pipeline.validate_workspace 2025
+python3 -m tax_pipeline.run_year 2025
 ```
 
 For a real numeric-year workspace, the runner will use `~/taxes/<year>/` by default. It will:
@@ -395,27 +397,27 @@ For a real numeric-year workspace, the runner will use `~/taxes/<year>/` by defa
 For a new local private year, the simplest entrypoint is:
 
 ```bash
-python3 -m tax_pipeline.scaffold_year 2026
+python3 -m tax_pipeline.scaffold_year 2025
 ```
 
 That scaffolds:
 
-- `~/taxes/2026/config/people.csv`
-- `~/taxes/2026/config/payments.csv`
-- `~/taxes/2026/config/elections.csv`
-- `~/taxes/2026/config/profile.json`
-- `~/taxes/2026/config/manual_overrides.json`
+- `~/taxes/2025/config/people.csv`
+- `~/taxes/2025/config/payments.csv`
+- `~/taxes/2025/config/elections.csv`
+- `~/taxes/2025/config/profile.json`
+- `~/taxes/2025/config/manual_overrides.json`
 
 Then drop the source files into the dual-dimension `raw/` layout
 (Proposal 8, architecture review 2026-05-04):
 
-- `~/taxes/2026/raw/jurisdictions/de/` — German-side documents
-- `~/taxes/2026/raw/jurisdictions/us/` — U.S.-side documents
-- `~/taxes/2026/raw/asset_classes/brokers/`
-- `~/taxes/2026/raw/asset_classes/crypto/`
-- `~/taxes/2026/raw/asset_classes/equity_comp/`
-- `~/taxes/2026/raw/asset_classes/receipts/`
-- `~/taxes/2026/raw/asset_classes/real_estate/`
+- `~/taxes/2025/raw/jurisdictions/de/` — German-side documents
+- `~/taxes/2025/raw/jurisdictions/us/` — U.S.-side documents
+- `~/taxes/2025/raw/asset_classes/brokers/`
+- `~/taxes/2025/raw/asset_classes/crypto/`
+- `~/taxes/2025/raw/asset_classes/equity_comp/`
+- `~/taxes/2025/raw/asset_classes/receipts/`
+- `~/taxes/2025/raw/asset_classes/real_estate/`
 
 Older workspaces on the legacy flat layout (`raw/germany/`,
 `raw/us/`, `raw/brokers/`, ...) are still read transparently. Run
@@ -426,16 +428,16 @@ legacy workspace to the new layout (non-destructive copy; pass
 and run:
 
 ```bash
-python3 -m tax_pipeline.validate_workspace 2026
-python3 -m tax_pipeline.run_year 2026
+python3 -m tax_pipeline.validate_workspace 2025
+python3 -m tax_pipeline.run_year 2025
 ```
 
 If you prefer a different location:
 
 ```bash
-python3 -m tax_pipeline.scaffold_year 2026 --workspace /custom/path
-python3 -m tax_pipeline.validate_workspace 2026 --workspace /custom/path
-python3 -m tax_pipeline.run_year 2026 --workspace /custom/path
+python3 -m tax_pipeline.scaffold_year 2025 --workspace /custom/path
+python3 -m tax_pipeline.validate_workspace 2025 --workspace /custom/path
+python3 -m tax_pipeline.run_year 2025 --workspace /custom/path
 ```
 
 The default scaffold is intentionally biased toward the common cross-border case this repo is targeting: a U.S.-connected person living in Germany with investments at non-German brokers.
@@ -452,7 +454,7 @@ If you run `python3 -m tax_pipeline.run_year <year>` for a year that does not ye
 
 ## Year-On-Year Roll-Forward
 
-The legal engine is built around a single tax year (currently `2025`). Rolling forward to a new year — say, 2026 — works by adding a new year tree under `law/<jurisdiction>/year_2026/` alongside the existing one rather than mutating it in place. The previous year's vetted constants stay frozen and signed; the new year's constants are written, signed, and exercised on their own.
+Each year owns its statutes and tests. The 2026 graph uses signed rules in `law/couple_2026.py` and signed jurisdiction modules under `law/<jurisdiction>/year_2026/`. Keep the 2025 sources frozen. Use year-specific schemas for future filing changes.
 
 ### When To Roll Forward
 
@@ -467,11 +469,11 @@ The legal engine is built around a single tax year (currently `2025`). Rolling f
 
 ### What Needs To Change
 
-1. **Statutory constants.** Edit `law/<jurisdiction>/year_2026/<chapter>/p<§>.toml`. Re-sign each one with `make resign FILE=<path>`, or `make resign-all` after a batch update like the Rev. Proc. inflation roll. The full editor-side workflow lives in `CONTRIBUTING.md` under "Updating a Vetted Statutory Constant (A4 Lock)".
-2. **Form schemas.** Edit `tax_pipeline/forms/schemas/<form>.toml` if line numbers shifted. Invariant I3 (form-renderer lines match output declarations) catches mismatches between schema and `OutputDeclaration.form_line_refs`.
-3. **Carryforwards.** Last year's `final-legal-output.json` carries the carryforward values that travel to next year. Today this transfer is manual review.
-4. **Workspace.** Create or open `~/taxes/2026/` mirroring the 2025 layout with the new year's source documents and config; `tax-pipeline-scaffold 2026` does the structural part. See "Adding A New Year" above.
-5. **Tests.** Year-specific tests under `tests/y2025/` (where they exist) get a `tests/y2026/` sibling. Year-agnostic tests stay where they are.
+1. **Statutory constants.** Review the applicable year’s law and sign only changed sources. Keep frozen vintages intact.
+2. **Form destinations.** Check official editions against `law/filing_2026.py` and the graph’s declared form references.
+3. **Carryforwards.** Review prior results for amounts available after expiration and carrybacks.
+4. **Workspace.** Follow the [2026 setup](docs/2026.md) for private data and evidence.
+5. **Tests.** Add legal examples under `tests/y2026/` and rerun the previous vintage’s replay checks.
 
 ### Why The Lock Matters Here
 

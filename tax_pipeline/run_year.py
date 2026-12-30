@@ -31,6 +31,7 @@ from tax_pipeline.legal_audit import (
 from tax_pipeline.pipelines.y2025.final_legal_output import load_final_legal_output_2025
 from tax_pipeline.pipeline_context import clear_pipeline_context
 from tax_pipeline.y2025.carryforward_export import export_carryforwards_2025
+from tax_pipeline.y2026 import FILENAME as WORKPAPER_2026
 from tax_pipeline.year_runtime import resolve_year_paths
 from tax_pipeline.manifest import write_manifest
 from tax_pipeline.scaffold_year import ensure_year_scaffold
@@ -198,6 +199,10 @@ def analysis_inputs_directory(
 ) -> Path:
     paths = resolve_year_paths(project_root, str(year), workspace_root=workspace_root)
     get_year_definition(paths.year)
+    if paths.year == 2026:
+        from tax_pipeline.y2026.workpaper import build
+        build(paths)
+        return paths.analysis_root.resolve()
     ensure_year_scaffold(paths)
     missing = missing_structured_inputs(paths)
     if missing:
@@ -445,6 +450,15 @@ def run_year(
 ) -> None:
     paths = resolve_year_paths(project_root, str(year), workspace_root=workspace_root)
     year_definition = get_year_definition(paths.year)
+    if paths.year == 2026:
+        from tax_pipeline.y2026.workpaper import run
+        return run(paths)
+    if (paths.config_root / WORKPAPER_2026).exists():
+        raise ValueError("Cannot run 2025 against a 2026 workpaper workspace")
+    if paths.profile_path.exists():
+        configured_year = _read_json_config(paths.profile_path, label="profile").get("tax_year")
+        if configured_year is not None and configured_year != paths.year:
+            raise ValueError("Conflicting profile tax year")
     ensure_year_scaffold(paths, prompt_if_config_missing=prompt_if_config_missing)
 
     # H1: surface the early high-level phases (manifest write, fact

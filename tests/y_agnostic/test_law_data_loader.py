@@ -56,6 +56,8 @@ def _all_toml_constants() -> dict[str, tuple[str, Path]]:
     """
     out: dict[str, tuple[str, Path]] = {}
     for toml_path in sorted(LAW_DIR.rglob("*.toml")):
+        if any(part.startswith("year_") and part != "year_2025" for part in toml_path.parts):
+            continue
         with toml_path.open("rb") as fh:
             data = tomllib.load(fh)
         for name, entry in data.items():

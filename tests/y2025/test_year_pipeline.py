@@ -327,7 +327,7 @@ class YearRuntimeTest(unittest.TestCase):
                 self.assertEqual(analysis_root(script_path), custom_analysis.resolve())
                 self.assertEqual(manifest_path(script_path), custom_manifest.resolve())
 
-            with mock.patch.dict(os.environ, {}, clear=True):
+            with mock.patch.dict(os.environ, {"HOME": str(root)}, clear=True):
                 expected_workspace = (Path.home() / "taxes" / "2025").resolve()
                 self.assertEqual(
                     analysis_root(script_path),
@@ -1546,16 +1546,16 @@ class RunnerTest(unittest.TestCase):
     def test_run_year_rejects_unsupported_numeric_year_before_scaffolding(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            paths = YearPaths.for_workspace(root, root / "external" / "2026", 2026)
+            paths = YearPaths.for_workspace(root, root / "external" / "2027", 2027)
 
             with (
                 mock.patch("tax_pipeline.run_year.resolve_year_paths", return_value=paths) as mock_resolve,
                 mock.patch("tax_pipeline.run_year.ensure_year_scaffold") as mock_scaffold,
             ):
-                with self.assertRaisesRegex(NotImplementedError, "Only 2025"):
-                    run_year(root, "2026")
+                with self.assertRaisesRegex(NotImplementedError, "Unsupported tax year"):
+                    run_year(root, "2027")
 
-            mock_resolve.assert_called_once_with(root, "2026", workspace_root=None)
+            mock_resolve.assert_called_once_with(root, "2027", workspace_root=None)
             mock_scaffold.assert_not_called()
 
 

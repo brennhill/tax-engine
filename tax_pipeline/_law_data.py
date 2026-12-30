@@ -12,7 +12,7 @@ Decimal literal.
 
 Resolution rule
 ---------------
-The loader walks every ``law/**/*.toml`` data file at import time and
+The loader walks the 2025 and original treaty TOMLs data file at import time and
 exposes:
 
 * :data:`LAW_DATA` — frozen ``{NAME: Decimal(value)}`` for scalar
@@ -77,6 +77,12 @@ _LAW_DIR = _REPO_ROOT / "law"
 _SCALAR_SHAPE = "scalar"
 
 
+def _legacy_files() -> list[Path]:
+    """The 2025 runtime owns only its vintage and the original treaty tree."""
+    return sorted([*_LAW_DIR.glob("*/year_2025/**/*.toml"),
+                   *(_LAW_DIR / "treaty/dba_usa").glob("*.toml")])
+
+
 def _is_scalar_entry(entry: dict[str, Any]) -> bool:
     """A TOML table is a scalar constant when ``shape`` is absent or
     equal to ``"scalar"``. Any other ``shape`` value belongs to the
@@ -86,7 +92,7 @@ def _is_scalar_entry(entry: dict[str, Any]) -> bool:
 
 
 def _load_all_constants() -> Mapping[str, Decimal]:
-    """Walk every ``law/**/*.toml`` and return the merged scalar constants.
+    """Walk the 2025 and original treaty TOMLs and return the merged scalar constants.
 
     Per CLAUDE.md "fail closed": a missing ``law/`` tree, an unparseable
     TOML, a duplicate name across two TOMLs, or a malformed scalar entry
@@ -109,7 +115,7 @@ def _load_all_constants() -> Mapping[str, Decimal]:
         )
     merged: dict[str, Decimal] = {}
     sources: dict[str, Path] = {}
-    for toml_path in sorted(_LAW_DIR.rglob("*.toml")):
+    for toml_path in _legacy_files():
         with toml_path.open("rb") as fh:
             data = tomllib.load(fh)
         for name, entry in data.items():
@@ -161,7 +167,7 @@ def _load_all_constants() -> Mapping[str, Decimal]:
 
 
 def _load_all_tables() -> Mapping[str, TableValue]:
-    """Walk every ``law/**/*.toml`` and return the merged table-shaped
+    """Walk the 2025 and original treaty TOMLs and return the merged table-shaped
     statutory constants (W2.A / T1.2).
 
     Delegates per-shape parsing to
@@ -179,7 +185,7 @@ def _load_all_tables() -> Mapping[str, TableValue]:
         )
     merged: dict[str, TableValue] = {}
     sources: dict[str, Path] = {}
-    for toml_path in sorted(_LAW_DIR.rglob("*.toml")):
+    for toml_path in _legacy_files():
         loaded = load_tables(toml_path)
         for name, value in loaded.items():
             if name in merged:
