@@ -1,0 +1,49 @@
+[EMPLOYEE_ALLOWANCE]
+value = "1230"
+authority = "EStG §9a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__9a.html"
+
+[MINIMUM_JOINT_SPECIAL]
+value = "72"
+authority = "EStG §10c doubled under joint assessment"
+citation_url = "https://www.gesetze-im-internet.de/estg/__10c.html"
+
+[SICK_PAY_REDUCTION]
+value = "0.04"
+authority = "EStG §10"
+citation_url = "https://www.gesetze-im-internet.de/estg/__10.html"
+
+[EMPLOYEE_LIMIT]
+value = "1900"
+authority = "EStG §10"
+citation_url = "https://www.gesetze-im-internet.de/estg/__10.html"
+
+[SELF_PAID_LIMIT]
+value = "2800"
+authority = "EStG §10"
+citation_url = "https://www.gesetze-im-internet.de/estg/__10.html"
+
+[RETIREMENT_JOINT]
+value = "61652"
+authority = "EStG §10(3), BMF Datensammlung zur Steuerpolitik 2026 p.63"
+citation_url = "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/datensammlung-zur-steuerpolitik-2026.pdf?__blob=publicationFile&v=8#page=63"
+
+[COMMUTE_RATE]
+value = "0.38"
+authority = "EStG §9"
+citation_url = "https://www.gesetze-im-internet.de/estg/__9.html"
+
+[COMMUTE_LIMIT]
+value = "4500"
+authority = "EStG §9"
+citation_url = "https://www.gesetze-im-internet.de/estg/__9.html"
+
+[HOME_LIMIT]
+value = "1260"
+authority = "EStG §4"
+citation_url = "https://www.gesetze-im-internet.de/estg/__4.html"
+
+[HOME_RATE]
+value = "6"
+authority = "EStG §4"
+citation_url = "https://www.gesetze-im-internet.de/estg/__4.html"

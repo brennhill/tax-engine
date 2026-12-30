@@ -1,0 +1,14 @@
+[FBAR_MAX]
+value = "10000"
+authority = "31 CFR §1010.350 FBAR"
+citation_url = "https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements"
+
+[ASSET_END]
+value = "200000"
+authority = "IRC §6038D, Form 8938, married filing separately abroad"
+citation_url = "https://www.irs.gov/instructions/i8938"
+
+[ASSET_MAX]
+value = "300000"
+authority = "IRC §6038D, Form 8938, married filing separately abroad"
+citation_url = "https://www.irs.gov/instructions/i8938"

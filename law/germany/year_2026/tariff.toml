@@ -1,0 +1,84 @@
+[GROUND]
+value = "12348"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[ZONE_ONE]
+value = "17799"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[Y_FACTOR]
+value = "914.51"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[Y_LINEAR]
+value = "1400"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[ZONE_TWO]
+value = "69878"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[Z_FACTOR]
+value = "173.10"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[Z_LINEAR]
+value = "2397"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[Z_OFFSET]
+value = "1034.87"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[TOP_BOUND]
+value = "277825"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[HIGH_RATE]
+value = "0.42"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[HIGH_OFFSET]
+value = "11135.63"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[TOP_RATE]
+value = "0.45"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[TOP_OFFSET]
+value = "19470.38"
+authority = "EStG §32a"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32a.html"
+
+[SERVICE_CAP]
+value = "4000"
+authority = "EStG §35a(1)-(5)"
+citation_url = "https://www.gesetze-im-internet.de/estg/__35a.html"
+
+[CRAFT_CAP]
+value = "1200"
+authority = "EStG §35a(1)-(5)"
+citation_url = "https://www.gesetze-im-internet.de/estg/__35a.html"
+
+[MINIJOB_CAP]
+value = "510"
+authority = "EStG §35a(1)-(5)"
+citation_url = "https://www.gesetze-im-internet.de/estg/__35a.html"
+
+[SERVICE_RATE]
+value = "0.20"
+authority = "EStG §35a(1)-(5)"
+citation_url = "https://www.gesetze-im-internet.de/estg/__35a.html"

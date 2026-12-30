@@ -5,6 +5,7 @@
 #
 # Targets:
 #   check              full local CI: invariants + suite (default)
+#   check-standards    naming, layout, code quality and law boundaries
 #   check-invariants   ONLY the structural invariant tests (I1..I12)
 #   check-suite        full unittest discovery over tests/
 #   help               list targets
@@ -100,6 +101,8 @@
 # Once WS-4C and WS-4D land, both must turn green and stay green.
 # ============================================================================
 
+.DEFAULT_GOAL := check
+
 # Default to the uv-managed .venv interpreter so dependencies (jinja2,
 # pytest, ...) are always present. Override with `make PYTHON=python3`
 # if you are deliberately running outside the venv.
@@ -115,7 +118,9 @@ PYTHON ?= .venv/bin/python
 	uv sync --extra dev
 	@touch $@
 
+STANDARDS_TESTS := tests.y_agnostic.test_engineering_standards
 INVARIANT_TESTS := \
+	$(STANDARDS_TESTS) \
 	tests.y_agnostic.test_no_legal_constant_literal_bypass \
 	tests.y_agnostic.test_final_output_values_trace_to_rule_outputs \
 	tests.y_agnostic.test_form_renderer_lines_match_output_declarations \
@@ -130,7 +135,7 @@ INVARIANT_TESTS := \
 	tests.y_agnostic.test_label_inventory_verified \
 	tests.y_agnostic.test_renderer_no_f_string_line_labels
 
-.PHONY: check check-invariants check-suite check-urls help resign resign-all audit-status sync
+.PHONY: check check-standards check-invariants check-suite check-urls help resign resign-all audit-status sync
 
 # Install / refresh project dependencies into the local .venv via uv.
 # Idempotent — safe to run on every clone or after editing pyproject.toml.
@@ -141,6 +146,9 @@ check: .venv/bin/python check-invariants check-suite
 	@echo "make check: complete."
 	@echo "Note: I2 and I5 are expected RED until Phase 4 (WS-4C + WS-4D) lands."
 	@echo "See docs/invariant-migration-plan.md \xc2\xa78 and the header of this Makefile."
+
+check-standards: .venv/bin/python
+	$(PYTHON) -m unittest -v $(STANDARDS_TESTS)
 
 check-invariants: .venv/bin/python
 	@echo "==> check-invariants: running structural invariants I1..I12"
@@ -201,6 +209,7 @@ help:
 	@echo ""
 	@echo "  make sync               install/refresh deps into .venv via uv"
 	@echo "  make check              full local CI (invariants + suite); default"
+	@echo "  make check-standards    naming, layout, quality and law boundaries"
 	@echo "  make check-invariants   ONLY the structural invariants (I1..I12)"
 	@echo "  make check-suite        full unittest discovery over tests/"
 	@echo "  make check-urls         A1 URL-liveness (weekly cadence; needs net)"
@@ -213,3 +222,23 @@ help:
 	@echo ""
 	@echo "Phase 4 in progress: I2 and I5 are expected RED until WS-4C + WS-4D land."
 	@echo "See docs/invariant-migration-plan.md \xc2\xa78."
+
+QUALITY_BIN := .quality/.venv/bin
+QUALITY_SCOPE := law/*2026.py law/treaty/couple_2026.py law/year_2026 law/*/year_2026 tax_pipeline/y2026
+.PHONY: quality-install quality quality-report
+quality-install:
+	uv venv --allow-existing --python 3.14 .quality/.venv
+	uv pip sync --python $(QUALITY_BIN)/python requirements-quality.txt
+
+quality: check-standards
+	PYTHONPATH=. $(QUALITY_BIN)/python scripts/check_2026.py $(QUALITY_SCOPE)
+	$(QUALITY_BIN)/lint-imports --no-cache
+	$(QUALITY_BIN)/ruff check --isolated --select E9,F63,F7,F82 law tax_pipeline tests
+	$(QUALITY_BIN)/ruff check --isolated --select E9,F,B,ASYNC,UP,SIM $(QUALITY_SCOPE) tests/y2026 scripts/check_2026.py
+	$(QUALITY_BIN)/ty check --python .venv $(QUALITY_SCOPE)
+	$(QUALITY_BIN)/bandit -q -ll -r law tax_pipeline -x tax_pipeline/pipelines/y2025/bilingual_summary.py
+	$(PYTHON) -m law.audit verify
+
+quality-report:
+	$(QUALITY_BIN)/radon cc -s -n C $(QUALITY_SCOPE)
+	$(QUALITY_BIN)/bandit -q -ll -r law tax_pipeline

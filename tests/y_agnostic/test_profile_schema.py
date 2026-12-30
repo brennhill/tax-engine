@@ -169,7 +169,7 @@ class TypoDefenseTest(unittest.TestCase):
         the typed loader rejects it with the closed set.
         """
         profile = self._profile()
-        profile["elections"]["us_filing_requried"] = True  # noqa: typo
+        profile["elections"]["us_filing_requried"] = True  # Deliberately misspelled field
         with self.assertRaises(ValueError) as ctx:
             TaxpayerProfile.from_dict(profile)
         self.assertIn("us_filing_requried", str(ctx.exception))

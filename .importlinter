@@ -1,0 +1,23 @@
+[importlinter]
+root_package = tax_pipeline
+
+[importlinter:contract:2026-adapters]
+name = Input conversion and filing must stay independent of orchestration
+type = forbidden
+source_modules =
+    tax_pipeline.y2026.inputs
+    tax_pipeline.y2026.household
+    tax_pipeline.y2026.evidence
+    tax_pipeline.y2026.filing
+forbidden_modules =
+    tax_pipeline.y2026.workpaper
+
+[importlinter:contract:2026-conversion]
+name = Schema conversion cannot depend on workspace or presentation
+type = forbidden
+source_modules =
+    tax_pipeline.y2026.inputs
+forbidden_modules =
+    tax_pipeline.y2026.household
+    tax_pipeline.y2026.evidence
+    tax_pipeline.y2026.filing

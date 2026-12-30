@@ -26,6 +26,10 @@ Each numeric test asserts a concrete EUR amount derived from the dated
 from __future__ import annotations
 
 import unittest
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tax_pipeline.y2025.germany_law import JointOrdinaryInputs2025
 from decimal import Decimal
 from typing import Any
 

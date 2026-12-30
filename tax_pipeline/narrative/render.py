@@ -6,7 +6,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
-from jinja2 import Environment, FileSystemLoader, StrictUndefined, TemplateError
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, TemplateError, select_autoescape
 
 from tax_pipeline.core.narrative import RuleNarrative, rule_narrative_from_mapping
 
@@ -49,7 +49,7 @@ def _environment(template_root: Path) -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(template_root)),
         undefined=StrictUndefined,
-        autoescape=False,
+        autoescape=select_autoescape(("html", "htm", "xml")),
         trim_blocks=True,
         lstrip_blocks=True,
     )

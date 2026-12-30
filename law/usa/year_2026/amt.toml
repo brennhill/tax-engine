@@ -1,0 +1,14 @@
+[AMT_REDUCTION]
+value = "0.50"
+authority = "IRC §§55, 59, Rev. Proc. 2025-32 and Form 6251 (2026)"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"
+
+[AMT_LOW]
+value = "0.26"
+authority = "IRC §§55, 59, Rev. Proc. 2025-32 and Form 6251 (2026)"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"
+
+[AMT_HIGH]
+value = "0.28"
+authority = "IRC §§55, 59, Rev. Proc. 2025-32 and Form 6251 (2026)"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"

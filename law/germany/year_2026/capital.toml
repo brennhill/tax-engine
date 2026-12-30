@@ -1,0 +1,9 @@
+[SAVER]
+value = "2000"
+authority = "EStG §20"
+citation_url = "https://www.gesetze-im-internet.de/estg/__20.html"
+
+[CAPITAL_RATE]
+value = "0.25"
+authority = "EStG §32d"
+citation_url = "https://www.gesetze-im-internet.de/estg/__32d.html"

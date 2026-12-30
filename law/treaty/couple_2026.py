@@ -1,5 +1,5 @@
 """Germany resident, US citizen, investment income from US sources.
-audit_hash: sha256:939384f3820d3b95a3f9563beefbc2937de7ba1148afc8735573f1bb5208f79e
+audit_hash: sha256:ec77ea41550940c584d60a6f96c55350d4a566974850db59c12aad1af4eabcb9
 """
 from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
@@ -36,6 +36,12 @@ def residence(f):
             raise ValueError("Unsupported treaty class")
         if item["gross_eur"] <= 0 or item["gross_usd"] <= 0:
             raise ValueError("Treaty item must have positive gross in both currencies")
+        # DBA-USA Arts 10(2)(b), 23(5), IRC §986. One documented rate
+        # for both gross amounts. Allow a cent for currency rounding.
+        if abs(cents(item["gross_eur"] * item["usd_per_eur"]) - item["gross_usd"]) > D("0.01"):
+            raise ValueError("Reconcile treaty gross amounts with USD per EUR")
+        if item["nonrefundable_us_tax_eur"] > item["gross_eur"]:
+            raise ValueError("US tax exceeds gross treaty income")
         cap = cents(item["gross_eur"] * rate)
         allowed = min(cap, item["nonrefundable_us_tax_eur"])
         # IRC §986(a), taxpayer's documented applicable USD/EUR rate.
@@ -50,6 +56,8 @@ def residence(f):
         credit += allowed
         credited += translated
         precredit += item["german_precredit_usd"]
+    if gross != f["us_source_investment_usd"] or dividends < f["us_source_qualified_usd"]:
+        raise ValueError("Reconcile every US source payment with treaty items")
     if dividends > f["dividends_usd"] or interest > f["interest_usd"] or euro > f["citizen_abroad_eur"]:
         raise ValueError("Treaty items exceed declared income")
     if credit > f["capital_before_credit_eur"]:

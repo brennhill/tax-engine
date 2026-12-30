@@ -1,0 +1,89 @@
+[SINGLE_SURTAX]
+value = "200000"
+authority = "IRC §§1411,3101(b)(2),1401(b)(2)"
+citation_url = "https://www.irs.gov/instructions/i8959"
+
+[MEDICARE_MFS]
+value = "125000"
+authority = "IRC §§1401(b)(2), 3101(b)(2) and Form 8959"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f8959.pdf"
+
+[NIIT_THRESHOLD]
+value = "125000"
+authority = "IRC §1411"
+citation_url = "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section1411"
+
+[GAIN_ZERO]
+value = "49450"
+authority = "Rev. Proc. 2025-32 §4.03"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[SINGLE_GAIN]
+value = "545500"
+authority = "Rev. Proc. 2025-32 §4, IRC §§1,55,63"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[GAIN_MIDDLE]
+value = "306850"
+authority = "Rev. Proc. 2025-32 §4.03"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[AMT_BREAK]
+value = "122250"
+authority = "IRC §§55, 59, Rev. Proc. 2025-32 and Form 6251 (2026)"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"
+
+[SINGLE_AMT]
+value = "90100"
+authority = "Rev. Proc. 2025-32 §4, IRC §§1,55,63"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[AMT_EXEMPT]
+value = "70100"
+authority = "IRC §§55, 59, Rev. Proc. 2025-32 and Form 6251 (2026)"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"
+
+[AMT_START]
+value = "500000"
+authority = "IRC §§55, 59, Rev. Proc. 2025-32 and Form 6251 (2026)"
+citation_url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"
+
+[MFS_FIRST]
+value = "12400"
+authority = "Rev. Proc. 2025-32 §4.01"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[MFS_SECOND]
+value = "50400"
+authority = "Rev. Proc. 2025-32 §4.01"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[MFS_THIRD]
+value = "105700"
+authority = "Rev. Proc. 2025-32 §4.01"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[MFS_FOURTH]
+value = "201775"
+authority = "Rev. Proc. 2025-32 §4.01"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[MFS_FIFTH]
+value = "256225"
+authority = "Rev. Proc. 2025-32 §4.01"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[MFS_SIXTH]
+value = "384350"
+authority = "Rev. Proc. 2025-32 §4.01"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[SINGLE_TOP]
+value = "640600"
+authority = "Rev. Proc. 2025-32 §4, IRC §§1,55,63"
+citation_url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+
+[NIIT_RATE]
+value = "0.038"
+authority = "IRC §1411"
+citation_url = "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section1411"

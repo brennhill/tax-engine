@@ -1,9 +1,9 @@
 """TY 2026 entry destinations. Each value is projected by a declared rule.
-audit_hash: sha256:7b6f1e7d22961256dcb416158189f5bb512300387983ba0b5e317bf4a7e15433
+audit_hash: sha256:650a50ed1b648284f2f0102abf4840ba69acafbbedb3a52720afb4d54fcafd5d
 """
 from tax_pipeline.core.stages import FormLineRef
-from law.usa.year_2026.separate import AMT_LINES
-from law.year_2026.portfolio import SCHEDULE_D, FUND_LINES
+from law.usa.year_2026.amt import AMT_LINES
+from law.year_2026.portfolio import SCHEDULE_D, FUND_LINES, FUND_SALES
 
 ELSTER = "https://www.elster.de/eportal/helpGlobal?themaGlobal=help_est_ufa_10_2026"
 IRS = "https://www.irs.gov/pub/irs-pdf/"
@@ -11,6 +11,8 @@ IRS = "https://www.irs.gov/pub/irs-pdf/"
 # 2026 ELSTER instructions and final IRS forms. Each destination identifies
 # a taxpayer and form. Multiple lines may consume the same graph output.
 FORMS = {
+    "DE Anlage Haushaltsnahe Aufwendungen": (ELSTER, {
+        "Minijob": "minijob_eur", "Dienstleistungen": "service_eur", "Handwerker": "craft_eur"}),
     "DE ESt 1 A": (ELSTER, {"19": "de_filing"}),
     "DE Anlage KAP citizen": (ELSTER, {"7": "citizen_bank_eur", "16": "citizen_foreign_report_eur",
                                        "43": "residence_credit_eur"}),
@@ -20,7 +22,7 @@ FORMS = {
         "1a": "w2_wages_usd", "1h": "foreign_wages_usd", "1z": "wages_usd", "2b": "interest_usd",
         "3a": "qualified_usd", "3b": "dividends_usd", "7a": "net_gains_usd", "8": "profit_usd",
         "9": "total_income_usd", "10": "se_deduction_usd", "11a": "agi_usd", "11b": "agi_usd",
-        "12e": "deduction_usd", "14": "deduction_usd", "15": "taxable_usd", "16": "regular_tax_usd",
+        "12e": "standard_usd", "12f": "charity_usd", "14": "deduction_usd", "15": "taxable_usd", "16": "regular_tax_usd",
         "17": "amt_due_usd", "18": "income_tax_usd", "20": "ftc_usd", "21": "ftc_usd",
         "22": "net_income_tax_usd", "23": "other_tax_usd", "24a": "total_tax_usd",
         "24c": "total_tax_usd", "25a": "w2_withheld_usd", "25b": "broker_withheld_usd",
@@ -46,7 +48,7 @@ FORMS = {
                                      "10": "se_social_usd", "11": "se_hospital_usd",
                                      "12": "se_tax_usd", "13": "se_deduction_usd"}),
     "US Form 6781": ("f6781", {"7": "contract_net_usd", "8": "contract_short_usd", "9": "contract_long_usd"}),
-    "US Form 6251": ("f6251", {"1a": "deduction_usd", "1b": "amt_initial_usd", "2a": "deduction_usd",
+    "US Form 6251": ("f6251", {"1a": "deduction_usd", "1b": "amt_initial_usd", "2a": "standard_usd",
                                **{line: f"amt_line_{line}_usd" for line in AMT_LINES},
                                "4": "amti_usd", "5": "amt_exemption_usd", "6": "amt_base_usd",
                                "7": "amt_before_credit_usd", "8": "amt_ftc_usd", "9": "tentative_usd",
@@ -60,7 +62,7 @@ FORMS = {
 }
 for owner in ("citizen", "spouse"):
     FORMS[f"DE Anlage KAP-INV {owner}"] = (ELSTER, {
-        line: owner + "_" + key for key, line in FUND_LINES.items()})
+        line: owner + "_" + key for key, line in (FUND_LINES | FUND_SALES).items()})
     FORMS[f"DE Anlage KAP {owner}"][1].update({
         "13": owner + "_saver_used_eur", "17": owner + "_stock_gains_eur", "19": owner + "_stock_losses_eur",
         "39": owner + "_bank_tax_eur", "41": owner + "_bank_soli_eur"})
@@ -84,12 +86,13 @@ for prefix, label, tax in (("", "", "regular_tax_usd"), ("amt_", "AMT ", "amt_be
             f"{line} (xiv)": f"{prefix}{basket}_sb_{line}_usd" for line in "345678"})
         FORMS[f"US {label}Form 1116 {basket}"] = ("f1116", {
             "9": prefix + basket + "_current_usd", "10": prefix + basket + "_carry_usd",
-            "11": prefix + basket + "_pool_usd", "14": prefix + basket + "_available_usd", "17": prefix + basket + "_foreign_usd",
+            "11": prefix + basket + "_pool_usd", "14": prefix + basket + "_available_usd", "15": prefix + basket + "_before_loss_usd",
+            "16": prefix + basket + "_domestic_loss_usd", "17": prefix + basket + "_foreign_usd",
             "18": prefix + "worldwide_usd", "20": tax, "21": prefix + basket + "_limit_usd",
             "24": prefix + basket + "_allowed_usd"})
         if not prefix:
             FORMS[f"US {label}Form 1116 {basket}"][1].update({
-                "3a": "deduction_usd", "3c": "deduction_usd", "3d": basket + "_gross_usd",
+                "3a": "standard_usd", "3c": "standard_usd", "3d": basket + "_gross_usd",
                 "3e": "all_gross_usd", "3f": basket + "_gross_fraction", "3g": basket + "_standard_share_usd"})
     # IRS Publication 514 additional credit worksheet, step III.
     FORMS[f"US {label}Form 1116 passive"][1].update({
@@ -121,3 +124,43 @@ def project(f):
     # EStG §§25, 26b, 46 and IRC §§6011, 6012. Preserve amounts from
     # audited source facts and calculations. Renderers do no arithmetic.
     return {"entry." + key: f[key] for key in REFS}
+
+
+def return_destinations(country, owners, married):
+    # IRC §6011, EStG §25. Select only destinations for this assessment.
+    refs = {key: tuple(ref for ref in dest if ref.form.startswith(country + " "))
+            for key, dest in REFS.items()}
+    refs = {k: v for k, v in refs.items() if v and not (
+        country == "DE" and any(k.startswith(o + "_") and o not in owners for o in ("citizen", "spouse"))
+        or country == "US" and not married and k in ("spouse_name", "spouse_identifier"))}
+    if country == "DE":
+        refs.pop("residence_credit_eur", None)
+        for owner in owners:
+            refs[owner + "_residence_credit_eur"] = (FormLineRef("DE Anlage KAP " + owner, "43", ELSTER),)
+        return refs, {}
+    return federal_destinations(refs, owners)
+
+
+def federal_destinations(destinations_by_key, owners):
+    # IRC §§1411,1401. NIIT and owner-specific business schedules.
+    refs = dict(destinations_by_key)
+    for source, target in (("agi_usd", "niit_agi_usd"), ("investment_usd", "niit_investment_usd")):
+        refs[target] = tuple(r for r in refs[source] if r.form == "US Form 8960")
+        refs[source] = tuple(r for r in refs[source] if r.form != "US Form 8960")
+    refs = {k: v for k, v in refs.items() if v}
+    schedules = {}
+    if len(owners) == 2:
+        for key, destinations in list(refs.items()):
+            remaining = []
+            for ref in destinations:
+                if ref.form in ("US Schedule C", "US Schedule SE"):
+                    for owner in owners:
+                        name = owner + "_" + key
+                        schedules[name] = (owner, key)
+                        refs[name] = (*refs.get(name, ()), FormLineRef(ref.form + " " + owner, ref.line, ref.url))
+                else:
+                    remaining.append(ref)
+            refs[key] = tuple(remaining)
+        refs = {k: v for k, v in refs.items() if v}
+
+    return refs, schedules

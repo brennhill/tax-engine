@@ -10,7 +10,7 @@
 >
 > See [LICENSE.md](LICENSE.md) (AGPL-3.0-or-later) for the full warranty disclaimer and liability terms.
 
-**[TY 2026 couple filing workflow and 2025 replay](docs/2026.md)** supports German joint assessment and U.S. married filing separately for a citizen with a nonresident alien spouse. The CLI extracts linked source facts, calculates both balances and generates entry sheets, supporting schedules and a replayable legal audit. Review the linked scope before use.
+**[TY 2026 filing workflows and 2025 replay](docs/2026.md)** supports single, joint and separate German and US federal workpapers for full-year German residents, including reviewed nonresident-spouse elections. The CLI extracts linked source facts, calculates both balances and generates entry sheets, supporting schedules and a replayable legal audit. Review the linked scope before use.
 
 **TY 2025** remains the full document, reporting and filing pipeline. Its statutory files and synthetic output are pinned in `.audit/frozen-2025.json`. The wizard and full-pipeline instructions below apply to 2025.
 

@@ -56,3 +56,7 @@ __pycache__/
 # Local verification reports may contain private workspace details.
 /.factory/logs/verification/
 /.factory/reports/verification-index.jsonl
+
+/.quality/
+/.ruff_cache/
+/.import_linter_cache/

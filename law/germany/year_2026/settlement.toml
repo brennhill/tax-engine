@@ -1,0 +1,14 @@
+[SOLI_RATE]
+value = "0.055"
+authority = "SolzG §4"
+citation_url = "https://www.gesetze-im-internet.de/solzg_1995/__4.html"
+
+[SOLI_THRESHOLD]
+value = "40700"
+authority = "SolzG §3"
+citation_url = "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+
+[SOLI_PHASE]
+value = "0.119"
+authority = "SolzG §4"
+citation_url = "https://www.gesetze-im-internet.de/solzg_1995/__4.html"

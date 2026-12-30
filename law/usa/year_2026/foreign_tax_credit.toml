@@ -1,0 +1,24 @@
+[AMT_FTC_15_REDUCTION]
+value = "0.4643"
+authority = "IRC §904(b), Form 6251 line 8 Step 4"
+citation_url = "https://www.irs.gov/instructions/i6251"
+
+[AMT_FTC_20_REDUCTION]
+value = "0.2857"
+authority = "IRC §904(b), Form 6251 line 8 Step 4"
+citation_url = "https://www.irs.gov/instructions/i6251"
+
+[FTC_15_REDUCTION]
+value = "0.5946"
+authority = "IRC §904(b), Form 1116 Worksheet for line 18"
+citation_url = "https://www.irs.gov/instructions/i1116"
+
+[FTC_20_REDUCTION]
+value = "0.4595"
+authority = "IRC §904(b), Form 1116 Worksheet for line 18"
+citation_url = "https://www.irs.gov/instructions/i1116"
+
+[FTC_EXCEPTION]
+value = "20000"
+authority = "IRC §904(b), Form 1116 Worksheet for line 18"
+citation_url = "https://www.irs.gov/instructions/i1116"

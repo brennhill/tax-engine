@@ -1,4 +1,5 @@
 """Normalise source records via the shared provider registry before assessment."""
+from datetime import date
 from decimal import Decimal
 import hashlib
 import json
@@ -20,6 +21,8 @@ KEYS = {
 }
 
 for owner in ("citizen_", "spouse_"):
+    KEYS.update({owner + key: source for key, source in KEYS.items()
+                 if key.endswith("_usd") and not key.startswith(("spouse_", "citizen_"))})
     KEYS.update({owner + field: source for field, source in {
         "wage_soli_eur": "withheld_solidarity_surcharge_eur",
         "own_pension_eur": "employee_pension_contribution_eur",
@@ -43,7 +46,7 @@ def attachment(paths, name):
     return digest(path)
 
 
-def resolve(paths, data, *, persist):
+def extract_documents(paths, *, persist):
     # Validation and replay use scratch output directories, including the
     # manifest. The same extractor reads the original raw documents.
     with TemporaryDirectory() as tmp:
@@ -71,11 +74,19 @@ def resolve(paths, data, *, persist):
         documents = {}
         for row in index:
             name = row["relative_path"]
-            doc = json.loads((target.year_root / row["json_path"]).read_text(encoding="utf-8"))
+            source_path = row["json_path"]
+            if not isinstance(name, str) or not isinstance(source_path, str):
+                raise ValueError("Invalid source paths in extraction index")
+            doc = json.loads((target.year_root / source_path).read_text(encoding="utf-8"))
             if doc["relative_path"] != name or doc["tax_year"] != 2026:
                 raise ValueError(f"Ambiguous source facts for {name}")
             documents[name] = {"sha256": digest(target.raw_root / name), "extracted": doc}
 
+    return documents
+
+
+def resolve(paths, data, *, persist):
+    documents = extract_documents(paths, persist=persist)
     references = {}
     seen = set()
     for field, key in KEYS.items():
@@ -102,45 +113,47 @@ def resolve(paths, data, *, persist):
         data[field] = format(sum(values), "f")
         references[field] = {"sources": names, "key": key}
     reconcile(documents, references, data.pop("reviewed_documents", {}))
+    return {"documents": documents, "references": references, "attachments": attachments_for(paths, [data])}
+
+
+def attachments_for(paths, records):
+    """Treat renamed copies as the same evidence, including across returns."""
     attachments = {}
-    for group in ("foreign_tax_events", "amt_adjustments"):
-        rows = data.get(group)
-        if isinstance(rows, list):
-            for row in rows:
-                if isinstance(row, dict) and isinstance(row.get("evidence"), str):
+    payments = set()
+    for data in records:
+        for group in ("foreign_tax_events", "amt_adjustments"):
+            rows = data.get(group)
+            if isinstance(rows, list):
+                for row in rows:
+                    if not isinstance(row, dict) or not isinstance(row.get("evidence"), str):
+                        raise ValueError(f"Check evidence for {group}")
                     name = row["evidence"]
                     attachments[name] = attachment(paths, name)
-    for key in ("coverage_evidence", "assessment_reference"):
-        name = data.get(key)
-        if name:
-            if not isinstance(name, str):
-                raise ValueError(f"Expected filename for {key}")
-            attachments[name] = attachment(paths, name)
-    return {"documents": documents, "references": references, "attachments": attachments}
+                    if group == "foreign_tax_events":
+                        try:
+                            key = (attachments[name], row["kind"], date.fromisoformat(row["date"]),
+                                   Decimal(str(row["eligible_eur"])))
+                            if key in payments:
+                                raise ValueError("Duplicate foreign tax payment evidence")
+                            payments.add(key)
+                        except (KeyError, ArithmeticError, TypeError) as exc:
+                            raise ValueError("Check foreign tax event") from exc
+        for key in ("coverage_evidence", "assessment_reference"):
+            name = data.get(key)
+            if name:
+                if not isinstance(name, str):
+                    raise ValueError(f"Expected filename for {key}")
+                attachments[name] = attachment(paths, name)
+    return attachments
+
 
 def reconcile(documents, references, reviewed):
     """Cover every nonzero extracted field, even on partially bound documents."""
     if not isinstance(reviewed, dict) or set(reviewed) - set(documents):
         raise ValueError("Unexpected reviewed_documents entry")
-    used = {}
-    owners = {}
-    for field, binding in references.items():
-        for name in binding["sources"]:
-            used.setdefault(name, set()).add(binding["key"])
-            owner = "spouse" if field.startswith("spouse_") else "citizen"
-            if owners.setdefault(name, owner) != owner:
-                raise ValueError(f"Different taxpayers bound to one source: {name}")
+    used = bound_fields(references)
     for name, document in documents.items():
-        pending = []
-        for index, fact in enumerate(document["extracted"]["facts"]):
-            if fact["key"] in used.get(name, set()):
-                continue
-            try:
-                if Decimal(str(fact["value"])).is_zero():
-                    continue
-            except ArithmeticError:
-                pass  # Non-numeric facts also require disposition.
-            pending.append(f"{index}:{fact['key']}")
+        pending = pending_fields(name, document, used)
         if name not in used and name not in reviewed:
             raise ValueError(f"Reconcile unbound raw file {name} in reviewed_documents: {pending}")
         if not pending and name in used:
@@ -155,3 +168,29 @@ def reconcile(documents, references, reviewed):
                 or any(not isinstance(v, str) or not v.strip() for v in decision["reasons"].values())):
             raise ValueError(f"Unreconciled facts in {name} ({document['sha256']}): {required}")
         document["review"] = decision["reasons"]
+
+
+def pending_fields(name, document, used):
+    pending = []
+    for index, fact in enumerate(document["extracted"]["facts"]):
+        if fact["key"] in used.get(name, set()):
+            continue
+        try:
+            if Decimal(str(fact["value"])).is_zero():
+                continue
+        except ArithmeticError:
+            pass  # Non-numeric facts also require disposition.
+        pending.append(f"{index}:{fact['key']}")
+    return pending
+
+
+def bound_fields(references):
+    used = {}
+    owners = {}
+    for field, binding in references.items():
+        for name in binding["sources"]:
+            used.setdefault(name, set()).add(binding["key"])
+            owner = "spouse" if field.startswith("spouse_") else "citizen"
+            if owners.setdefault(name, owner) != owner:
+                raise ValueError(f"Different taxpayers bound to one source: {name}")
+    return used

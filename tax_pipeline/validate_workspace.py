@@ -209,7 +209,7 @@ def build_validation_report(paths) -> ValidationReport:
                 report.errors.append("Confirm German fractional-cent tax with assessment_reference and assessed_capital_eur")
         except (ValueError, OSError) as exc:
             report.errors.append(str(exc))
-        report.add_section("2026 filing inputs", report.errors or ["Validated couple inputs and signed law"])
+        report.add_section("2026 filing inputs", report.errors or ["Validated filing inputs, statutory checks and signed law"])
         report.add_section("Ready", ["READY" if report.ready else "NOT READY"])
         return report
 

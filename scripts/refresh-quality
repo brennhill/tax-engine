@@ -1,0 +1,84 @@
+#!/bin/sh
+# Run from any directory as the owner of the checkout.
+set -eu
+cd "$(dirname "$0")/.."
+if [ "$(id -u)" = 0 ]; then
+    echo "Run without sudo from your own account." >&2
+    exit 2
+fi
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin"
+command -v uv >/dev/null || { echo "Install uv first." >&2; exit 2; }
+umask 077
+mkdir -p .quality
+work=$(mktemp -d "$PWD/.quality/refresh.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+uv venv --python 3.14 "$work/bootstrap"
+python="$work/bootstrap/bin/python"
+"$python" -m ensurepip >/dev/null
+cat > "$work/online.py" <<'PY'
+"""Use the configured DNS server directly only if native PyPI resolution fails."""
+import functools
+import ipaddress
+import runpy
+import socket
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+native = socket.getaddrinfo
+
+@functools.cache
+def addresses(host):
+    print(f"Native lookup failed for {host}. Querying configured DNS with dig.", file=sys.stderr)
+    result = subprocess.check_output(
+        ["dig", "+short", "+tries=2", "+time=4", host, "A"], text=True, timeout=12)
+    return [s for s in result.splitlines() if s.replace(".", "").isdigit()
+            and ipaddress.IPv4Address(s).is_global]
+
+def resolve(host, port, family=0, type=0, proto=0, flags=0):
+    try:
+        return native(host, port, family, type, proto, flags)
+    except socket.gaierror:
+        if host not in ("pypi.org", "files.pythonhosted.org") or family not in (0, socket.AF_INET):
+            raise
+        answers = [a for ip in addresses(host) for a in native(ip, port, family, type, proto, flags)]
+        if not answers:
+            raise
+        return answers
+
+socket.getaddrinfo = resolve
+module = sys.argv.pop(1)
+if module == "pip":
+    packages = tomllib.loads(Path("uv.lock").read_text(encoding="utf-8"))["package"]
+    Path(__file__).with_name("project.txt").write_text("".join(
+        f"{p['name']}=={p['version']}\n" for p in packages if "registry" in p["source"]
+    ), encoding="utf-8")
+runpy.run_module(module, run_name="__main__")
+PY
+echo "Downloading pinned quality wheels from PyPI"
+"$python" "$work/online.py" pip --isolated --disable-pip-version-check download \
+    --use-deprecated=legacy-certs --quiet --no-cache-dir --only-binary=:all: --no-deps --index-url https://pypi.org/simple \
+    -r requirements-quality.txt -d "$work/wheels"
+uv venv --allow-existing --python 3.14 .quality/.venv
+uv pip sync --offline --no-index --no-cache --find-links "$work/wheels" \
+    --python .quality/.venv/bin/python requirements-quality.txt
+uv pip check --python .quality/.venv/bin/python
+status=0
+for scope in project quality; do
+    req="$work/project.txt"
+    if [ "$scope" = quality ]; then req=requirements-quality.txt; fi
+    echo "Auditing $scope against live PyPI advisories"
+    rc=0
+    .quality/.venv/bin/python "$work/online.py" pip_audit --disable-pip --no-deps \
+        --cache-dir "$work/cache" --strict -r "$req" -f json -o "$work/$scope.json" || rc=$?
+    if [ -s "$work/$scope.json" ]; then
+        mv "$work/$scope.json" ".quality/$scope-audit.json"
+        echo "Report: .quality/$scope-audit.json"
+    else
+        echo "Incomplete audit for $scope" >&2
+        status=1
+    fi
+    if [ "$rc" != 0 ]; then status=$rc; fi
+done
+exit "$status"

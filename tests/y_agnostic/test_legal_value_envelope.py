@@ -14,6 +14,7 @@ https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section901&
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 from decimal import Decimal
 from typing import Any, Mapping
 
@@ -496,7 +497,6 @@ class FormEntryFormatCurrencyAstAuditTest(unittest.TestCase):
     )
 
     def _project_root(self) -> "Path":  # type: ignore[name-defined]
-        from pathlib import Path
         return Path(__file__).resolve().parents[2]
 
     def _form_entry_calls_with_format_currency(self, source: str) -> list[tuple[int, str]]:

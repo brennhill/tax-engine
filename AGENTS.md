@@ -1,5 +1,8 @@
 # Agent Instructions
 
+Follow [engineering standards](docs/engineering-standards.md). Run `make check-standards`
+for a focused check and `make check` before delivery.
+
 ## Tax-Law Rule Requirements
 
 - Every tax-rule implementation must cite the controlling legal authority in code comments near the calculation.

@@ -6,12 +6,12 @@
 #   python -m law.audit sign <path>
 
 ["law/couple_2026.py"]
-hash = "sha256:b4da6b99b4900ed713655a34319299d084cbb47d4c2241dbde65bb2ec02300cd"
+hash = "sha256:56455bf24f03908764922bd2627fc087e45ce724f37067479824eced31d648bb"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
 ["law/filing_2026.py"]
-hash = "sha256:7b6f1e7d22961256dcb416158189f5bb512300387983ba0b5e317bf4a7e15433"
+hash = "sha256:650a50ed1b648284f2f0102abf4840ba69acafbbedb3a52720afb4d54fcafd5d"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
@@ -235,18 +235,53 @@ hash = "sha256:3b45d255d7f4b6d3d4d0c4ee60fd66eeeecce5d613b7156849a984b27f579e3f"
 audited_by = "brenn@dontbugme.com"
 audited_on = "2026-05-09"
 
-["law/germany/year_2026/joint.py"]
-hash = "sha256:97e3c85fd43192c302cd6814a5243132dbc4b0f0ee1c1292893c0244fa436835"
+["law/germany/year_2026/capital.py"]
+hash = "sha256:78da05f1e652011aa8bc6f03808d8ef1228f6284d60f87481cb21240930594a2"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
-["law/germany/year_2026/joint.toml"]
-hash = "sha256:f4e8e0f10f6b7d2a51601f62ee367e14e72548853384c875802ea4249bc00c1b"
+["law/germany/year_2026/capital.toml"]
+hash = "sha256:4347009e6a35e0cba110d1fbc6eb7b2e8aabb9dc164d07a6b4c1b1def3905b84"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
-audited_on = "2026-12-29"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/income.py"]
+hash = "sha256:acb460fc8b265c49f64dfe2141f1c8007097c9a6f20850d8007e4e2d72228251"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/income.toml"]
+hash = "sha256:75d72390a6c3c6d185435b1b1e36f512dae5bda04278a88259fb80d2eb61031e"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/joint.py"]
+hash = "sha256:b33d322509a67b76242c4d1120100e6922e02cbdb7952c32da05abcddf7c44a3"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/settlement.py"]
+hash = "sha256:9e207537c71a1d72da1a95cd310b9e583f712ea1759dfc209045bf52d50be4dc"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/settlement.toml"]
+hash = "sha256:97513e48cca1b3e724aabfe851051d32cf56df36923da5fffe3edb190bb691ff"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/tariff.py"]
+hash = "sha256:220e52863ddb744be7ca028cd7c3e05357f21f2fa8053fe38a4a2968870b5db0"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/germany/year_2026/tariff.toml"]
+hash = "sha256:a0c91f6fc098a36b380ca9b628ed069975903f554ee3bc9f5492c46aa7206f97"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
 
 ["law/treaty/couple_2026.py"]
-hash = "sha256:939384f3820d3b95a3f9563beefbc2937de7ba1148afc8735573f1bb5208f79e"
+hash = "sha256:ec77ea41550940c584d60a6f96c55350d4a566974850db59c12aad1af4eabcb9"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
@@ -460,23 +495,83 @@ hash = "sha256:0592ab327931d632face75a90b691fd04e418038c2d29dcd5cbac253233fec38"
 audited_by = "brenn@dontbugme.com"
 audited_on = "2026-05-09"
 
-["law/usa/year_2026/separate.py"]
-hash = "sha256:78b87b5d4140aa7ac539eb5947bc069684214208b23ff715b1d64293f4c4ee41"
+["law/usa/year_2026/amt.py"]
+hash = "sha256:c4601aca0997b7dcadfb6ac36571308efbbc951c0e7cd899d2296c310db8baab"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
-["law/usa/year_2026/separate.toml"]
-hash = "sha256:64f19d675241139711229c836dbd97c6c8dd7cdcdbc8324bbcc0262e65ffdeb0"
+["law/usa/year_2026/amt.toml"]
+hash = "sha256:613acb0a0a76c98d9a662e23eff2775bcf833fce6caec66ff097f67a78bcd004"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/foreign_tax_credit.py"]
+hash = "sha256:b98914875adac40155c88fdf525d9504be2aa2d1d61067df2370d4c151a5ae53"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/foreign_tax_credit.toml"]
+hash = "sha256:3d3fcc26ea62b6840456c0acc0a279c9af9aa69b08c1f8624d16c2046faf69d0"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/income.py"]
+hash = "sha256:a60ffe508159720d4fb516d6ad912cc4a226ca7eb9555ecb3a82d90cfc247879"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/income.toml"]
+hash = "sha256:f008ed38830aea62b778844535617a1bd914fc72fef5d93074f587f9f9806e24"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/rates.py"]
+hash = "sha256:c75c25814f83186e5375595abae7aa513a81e73472c5b6ba645aed9ee31a74e9"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/rates.toml"]
+hash = "sha256:705a58fcb45eb459db698a5d30d411d2ebea6ddfb1743bb97dfbef147acc0409"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/separate.py"]
+hash = "sha256:14f66e6df953d7062b2f5dc5e39c2283215d3b5238611400d212a5126d9ce104"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/settlement.py"]
+hash = "sha256:8b3a90e63bdac7ebad04e051c5a82689c4a6ac7662cdd2b183ebdd4c555bff80"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/usa/year_2026/settlement.toml"]
+hash = "sha256:b5a7ea90e9ec161f8c80d893af821a86ddfdcf6db91d28e4dc126b298bcb7c0f"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/year_2026/elections.py"]
+hash = "sha256:ee8acd06fac668422e005b870f9dcb56031b7eb940e12c1d410cb3354d44af61"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/year_2026/household.py"]
+hash = "sha256:3c29d87cbe624e7466312a6511bff8f2a091fa95916ddc7456c52dfb47fea612"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
 ["law/year_2026/portfolio.py"]
-hash = "sha256:ce23f6f77bc8666d85ada06261a0b68b72074146d816d8eb0968c2a7fbcbe985"
+hash = "sha256:1b70a78ef3fa37e223789a802b18f446dffc809bb96e8e088c68e3fdc631ba85"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
 ["law/year_2026/portfolio.toml"]
 hash = "sha256:326bd640caef3d668e1bad5df71711173603121851ecce4bbf792387fc07825b"
+audited_by = "brenn@Brenns-MacBook-Pro-2.local"
+audited_on = "2026-12-30"
+
+["law/year_2026/review.py"]
+hash = "sha256:90f7e6143d1957697ec193f58a86825baa284ff6eaf4a9705b46cdee996572a4"
 audited_by = "brenn@Brenns-MacBook-Pro-2.local"
 audited_on = "2026-12-30"
 
